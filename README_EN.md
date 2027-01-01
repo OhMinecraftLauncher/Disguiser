@@ -78,7 +78,7 @@ tools/      Desktop verification tools (use apksigner / aapt2 / zipalign to veri
 ./gradlew :app:assembleRelease
 ```
 
-Dependencies: JDK 17+, Android SDK (platform android-36, build-tools 36.0.0), Gradle 8.10.2 (wrapper included), AGP 8.7.3.
+Dependencies: JDK 21+ (Dhizuku-API 2.9.0 is compiled with Java 21), Android SDK (platform android-36, build-tools 36.0.0), Gradle 8.10.2 (wrapper included), AGP 8.7.3.
 
 ## License
 

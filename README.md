@@ -78,7 +78,7 @@ tools/      桌面端验证工具（用 apksigner / aapt2 / zipalign 验证手�
 ./gradlew :app:assembleRelease
 ```
 
-依赖：JDK 17+、Android SDK（platform android-36、build-tools 36.0.0）、Gradle 8.10.2（wrapper 已附）、AGP 8.7.3。
+依赖：JDK 21+（Dhizuku-API 2.9.0 以 Java 21 编译）、Android SDK（platform android-36、build-tools 36.0.0）、Gradle 8.10.2（wrapper 已附）、AGP 8.7.3。
 
 ## 许可
 
