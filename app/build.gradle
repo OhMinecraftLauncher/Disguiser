@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+}
+
+def templateAssetsDir = layout.buildDirectory.dir('generated/templateAssets')
+
+// Release signing comes from environment variables (see .github/workflows/release.yml).
+// KEYSTORE_FILE points to a keystore file, the other three hold its credentials.
+def signingKeystorePath = System.getenv('KEYSTORE_FILE')
+def signingKeystoreFile = (signingKeystorePath != null && !signingKeystorePath.trim().isEmpty())
+        ? file(signingKeystorePath.trim()) : null
+def hasSigningKeystore = signingKeystoreFile != null && signingKeystoreFile.exists()
+
+android {
+    namespace 'com.oceancreation.disguiser'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'com.oceancreation.disguiser'
+        minSdk 26
+        targetSdk 34
+        versionCode 9
+        versionName '1.6.0'
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [templateAssetsDir.get().asFile]
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasSigningKeystore) {
+                storeFile signingKeystoreFile
+                storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+                keyAlias System.getenv('KEY_ALIAS') ?: ''
+                keyPassword System.getenv('KEY_PASSWORD') ?: ''
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasSigningKeystore) signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasSigningKeystore) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'io.github.iamr0s:Dhizuku-API:2.9.0'
+}
+
+tasks.register('copyTemplateApk', Copy) {
+    dependsOn ':template:assembleRelease'
+    from(project(':template').layout.buildDirectory.file('outputs/apk/release/template-release-unsigned.apk'))
+    into(templateAssetsDir)
+    rename { 'disguise_template.apk' }
+}
+
+tasks.named('preBuild') {
+    dependsOn 'copyTemplateApk'
+}

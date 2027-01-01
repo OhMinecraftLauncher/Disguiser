@@ -1,0 +1,28 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+app/build/
+template/build/
+local.properties
+*.iml
+.idea/
+
+# Build artifacts
+dist/
+*.apk
+*.aab
+*.ap_
+
+# Signing material — never commit keystores or credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore/
+release.jks
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
